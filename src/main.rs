@@ -1,19 +1,27 @@
+use std::env;
 use std::fs;
 
 fn main() {
-    let daten: Vec<u8> = fs::read("DB.dat").expect("DB.dat wurde nicht gefunden!");
+    let args: Vec<String> = env::args().collect();
 
+    if args.len() > 1 && args[1] == "compile" {
+        compile();
+    } else {
+        decompile();
+    }
+}
+
+// TEIL 1: Liest DB.dat aus und erstellt ausgabe.dst
+fn decompile() {
+    let daten: Vec<u8> = fs::read("DB.dat").expect("DB.dat wurde nicht gefunden!");
     let mut pos = 0x00009E54;
     let mut gesamt_text = String::new();
     let mut anzahl = 0;
 
-    // Wandert sicher bis kurz vor das Ende der Datei
     while pos + 0x28 < daten.len() {
-        // 1. Namen bis zum allerersten Null-Byte (\0) sauber abschneiden
         let name_roh = String::from_utf8_lossy(&daten[pos..pos + 16]);
         let name = name_roh.split('\0').next().unwrap_or("").trim();
 
-        // 2. Prüfen, ob der Name gültig ist (mind. 3 Zeichen, startet mit Buchstabe, kein Item)
         let gueltiger_name = name.len() >= 3
             && name.chars().next().unwrap().is_ascii_alphabetic()
             && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
@@ -22,11 +30,8 @@ fn main() {
         if gueltiger_name {
             let hp = u16::from_le_bytes([daten[pos + 0x22], daten[pos + 0x23]]);
             let pow = u16::from_le_bytes([daten[pos + 0x24], daten[pos + 0x25]]);
+            let def = u16::from_le_bytes([daten[pos + 0x26], daten[pos + 0x27]]);
 
-            // DEINE AUFGABE: Lies hier genauso DEF bei +0x26 und +0x27 aus!
-            let def = u16::from_le_bytes([daten[pos + 0x26], daten[pos + 0x27]]) ;
-
-            // 3. Prüfen, ob die Kampfwerte realistisch sind (kein Text-Müll)
             if hp > 0 && hp < 10000 && pow < 1000 && def < 1000 {
                 let block = format!(
                     "ENEMY \"{}\" @offset(0x{:X}) {{\n HP = {}\n POW = {}\n DEF = {}\n}}\n\n",
@@ -34,17 +39,53 @@ fn main() {
                 );
                 gesamt_text.push_str(&block);
                 anzahl += 1;
-
-                // Springt direkt hinter diesen Gegner-Block weiter, um Doppel-Treffer zu vermeiden
                 pos += 0x40;
                 continue;
             }
         }
-
-        // Ansonsten 4 Bytes weitersuchen
         pos += 4;
     }
 
     fs::write("ausgabe.dst", gesamt_text).expect("Fehler beim Speichern!");
-    println!("Fertig! {} echte Gegner wurden sauber gespeichert.", anzahl);
+    println!("Decompile fertig! {} Gegner in ausgabe.dst gespeichert.", anzahl);
 }
+
+// TEIL 2: Liest deine veränderte ausgabe.dst und baut DB_modded.dat
+fn compile() {
+    let mut daten: Vec<u8> = fs::read("DB.dat").expect("DB.dat nicht gefunden!");
+    let dst_text = fs::read_to_string("ausgabe.dst").expect("ausgabe.dst nicht gefunden!");
+    let mut aktuelles_offset: usize = 0;
+
+    for zeile in dst_text.lines() {
+        let z = zeile.trim();
+
+        if z.starts_with("ENEMY") {
+            if let Some(teil) = z.split("@offset(0x").nth(1) {
+                if let Some(hex) = teil.split(')').next() {
+                    aktuelles_offset = usize::from_str_radix(hex, 16).unwrap_or(0);
+                }
+            }
+        } else if z.starts_with("HP =") && aktuelles_offset > 0 {
+            let wert: u16 = z.replace("HP =", "").trim().parse().unwrap();
+            let bytes = wert.to_le_bytes();
+            daten[aktuelles_offset + 0x22] = bytes[0];
+            daten[aktuelles_offset + 0x23] = bytes[1];
+        } else if z.starts_with("POW =") && aktuelles_offset > 0 {
+            let wert: u16 = z.replace("POW =", "").trim().parse().unwrap();
+            let bytes = wert.to_le_bytes();
+            daten[aktuelles_offset + 0x24] = bytes[0];
+            daten[aktuelles_offset + 0x25] = bytes[1];
+        } else if z.starts_with("DEF =") && aktuelles_offset > 0 {
+            // DEINE AUFGABE: Schreibe hier genauso wie bei POW den Wert an +0x26 und +0x27 zurück!
+             let wert: u16 = z.replace("DEF =", "").trim().parse().unwrap();
+            let bytes = wert.to_le_bytes();
+            daten[aktuelles_offset + 0x26] = bytes[0];
+            daten[aktuelles_offset + 0x27] = bytes[1];
+
+        }
+    }
+
+    fs::write("DB_modded.dat", &daten).expect("Fehler beim Speichern!");
+    println!("Compile fertig! DB_modded.dat wurde erfolgreich erstellt!");
+}
+
