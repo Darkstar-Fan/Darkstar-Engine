@@ -1,13 +1,32 @@
-use std::env;
 use std::fs;
+use std::io::{self, Write};
 
 fn main() {
-    let args: Vec<String> = env::args().collect();
+    println!("==========================================");
+    println!(" DARKSTAR ENGINE (DST) v0.1");
+    println!(" Mario & Luigi: Abenteuer Bowser (3DS)");
+    println!("==========================================");
 
-    if args.len() > 1 && args[1] == "compile" {
-        compile();
-    } else {
-        decompile();
+    loop {
+        println!("\nWas moechtest du tun?");
+        println!(" [1] Dekompilieren (DB.dat -> ausgabe.dst)");
+        println!(" [2] Kompilieren (ausgabe.dst -> DB_modded.dat)");
+        println!(" [3] Beenden");
+        print!("\nDeine Wahl (1-3): ");
+        io::stdout().flush().unwrap();
+
+        let mut eingabe = String::new();
+        io::stdin().read_line(&mut eingabe).expect("Fehler beim Lesen!");
+
+        match eingabe.trim() {
+            "1" => decompile(),
+            "2" => compile(),
+            "3" => {
+                println!("Bis zum naechsten Mal!");
+                break;
+            }
+            _ => println!("Bitte nur 1, 2 oder 3 eingeben!"),
+        }
     }
 }
 
