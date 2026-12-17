@@ -3,7 +3,7 @@ use std::io::{self, Write};
 
 fn main() {
     println!("==========================================");
-    println!(" DARKSTAR ENGINE (DST) v0.1");
+    println!(" DARKSTAR ENGINE (DST) v0.1.1");
     println!(" Mario & Luigi: Abenteuer Bowser (3DS)");
     println!("==========================================");
 
@@ -47,9 +47,9 @@ fn decompile() {
             && !name.starts_with("UITM");
 
         if gueltiger_name {
-            let hp = u16::from_le_bytes([daten[pos + 0x22], daten[pos + 0x23]]);
-            let pow = u16::from_le_bytes([daten[pos + 0x24], daten[pos + 0x25]]);
-            let def = u16::from_le_bytes([daten[pos + 0x26], daten[pos + 0x27]]);
+            let hp = u16::from_le_bytes([daten[pos + 0x1A], daten[pos + 0x1B]]);
+            let pow = u16::from_le_bytes([daten[pos + 0x1C], daten[pos + 0x1D]]);
+            let def = u16::from_le_bytes([daten[pos + 0x1E], daten[pos + 0x1F]]);
 
             if hp > 0 && hp < 10000 && pow < 1000 && def < 1000 {
                 let block = format!(
@@ -87,24 +87,21 @@ fn compile() {
         } else if z.starts_with("HP =") && aktuelles_offset > 0 {
             let wert: u16 = z.replace("HP =", "").trim().parse().unwrap();
             let bytes = wert.to_le_bytes();
-            daten[aktuelles_offset + 0x22] = bytes[0];
-            daten[aktuelles_offset + 0x23] = bytes[1];
+            daten[aktuelles_offset + 0x1A] = bytes[0];
+            daten[aktuelles_offset + 0x1B] = bytes[1];
         } else if z.starts_with("POW =") && aktuelles_offset > 0 {
             let wert: u16 = z.replace("POW =", "").trim().parse().unwrap();
             let bytes = wert.to_le_bytes();
-            daten[aktuelles_offset + 0x24] = bytes[0];
-            daten[aktuelles_offset + 0x25] = bytes[1];
+            daten[aktuelles_offset + 0x1C] = bytes[0];
+            daten[aktuelles_offset + 0x1D] = bytes[1];
         } else if z.starts_with("DEF =") && aktuelles_offset > 0 {
-            // DEINE AUFGABE: Schreibe hier genauso wie bei POW den Wert an +0x26 und +0x27 zurück!
-             let wert: u16 = z.replace("DEF =", "").trim().parse().unwrap();
+            let wert: u16 = z.replace("DEF =", "").trim().parse().unwrap();
             let bytes = wert.to_le_bytes();
-            daten[aktuelles_offset + 0x26] = bytes[0];
-            daten[aktuelles_offset + 0x27] = bytes[1];
-
+            daten[aktuelles_offset + 0x1E] = bytes[0];
+            daten[aktuelles_offset + 0x1F] = bytes[1];
         }
     }
 
     fs::write("DB_modded.dat", &daten).expect("Fehler beim Speichern!");
     println!("Compile fertig! DB_modded.dat wurde erfolgreich erstellt!");
 }
-
