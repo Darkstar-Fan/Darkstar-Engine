@@ -1,0 +1,606 @@
+ENEMY "Bdock" @offset(0x9E84) {
+ HP = 828
+ POW = 0
+ DEF = 60
+}
+
+ENEMY "Togeba" @offset(0x9F74) {
+ HP = 1
+ POW = 6
+ DEF = 5
+}
+
+ENEMY "Mgesso" @offset(0x9FEC) {
+ HP = 2
+ POW = 0
+ DEF = 10
+}
+
+ENEMY "Kgesso" @offset(0xA064) {
+ HP = 1028
+ POW = 7
+ DEF = 10
+}
+
+ENEMY "Tanpa" @offset(0xA0DC) {
+ HP = 1044
+ POW = 8
+ DEF = 15
+}
+
+ENEMY "Betari" @offset(0xA154) {
+ HP = 828
+ POW = 9
+ DEF = 200
+}
+
+ENEMY "Schu" @offset(0xA244) {
+ HP = 1024
+ POW = 11
+ DEF = 240
+}
+
+ENEMY "Mtree" @offset(0xA2BC) {
+ HP = 1024
+ POW = 12
+ DEF = 35
+}
+
+ENEMY "Mtree" @offset(0xA334) {
+ HP = 1028
+ POW = 12
+ DEF = 35
+}
+
+ENEMY "TM_cheese" @offset(0xA3D8) {
+ HP = 57
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Hchan" @offset(0xA424) {
+ HP = 828
+ POW = 15
+ DEF = 340
+}
+
+ENEMY "Hchan_body" @offset(0xA49C) {
+ HP = 828
+ POW = 15
+ DEF = 0
+}
+
+ENEMY "Hchan_body" @offset(0xA514) {
+ HP = 828
+ POW = 15
+ DEF = 0
+}
+
+ENEMY "Hchan_body" @offset(0xA58C) {
+ HP = 828
+ POW = 15
+ DEF = 0
+}
+
+ENEMY "Hchan_body" @offset(0xA604) {
+ HP = 828
+ POW = 15
+ DEF = 0
+}
+
+ENEMY "Hheyho" @offset(0xA67C) {
+ HP = 5894
+ POW = 0
+ DEF = 20
+}
+
+ENEMY "Imonu" @offset(0xA6F4) {
+ HP = 828
+ POW = 16
+ DEF = 300
+}
+
+ENEMY "TM_glove02" @offset(0xA754) {
+ HP = 119
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Bifidus" @offset(0xA7E4) {
+ HP = 1796
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "JugemuK" @offset(0xA85C) {
+ HP = 4098
+ POW = 17
+ DEF = 35
+}
+
+ENEMY "Hmucho" @offset(0xA94C) {
+ HP = 1024
+ POW = 19
+ DEF = 50
+}
+
+ENEMY "Gpato" @offset(0xAA3C) {
+ HP = 4098
+ POW = 21
+ DEF = 40
+}
+
+ENEMY "WanwanG" @offset(0xAAB4) {
+ HP = 2060
+ POW = 22
+ DEF = 75
+}
+
+ENEMY "Geramushi" @offset(0xAB2C) {
+ HP = 2060
+ POW = 22
+ DEF = 25
+}
+
+ENEMY "Mboss" @offset(0xABA4) {
+ HP = 828
+ POW = 23
+ DEF = 550
+}
+
+ENEMY "Juicy" @offset(0xAD84) {
+ HP = 64
+ POW = 24
+ DEF = 30
+}
+
+ENEMY "Calorin" @offset(0xADFC) {
+ HP = 3149
+ POW = 0
+ DEF = 40
+}
+
+ENEMY "Acaloten" @offset(0xAE74) {
+ HP = 2876
+ POW = 25
+ DEF = 0
+}
+
+ENEMY "Bcaloten" @offset(0xAEEC) {
+ HP = 2876
+ POW = 0
+ DEF = 700
+}
+
+ENEMY "Bcaloten" @offset(0xAF64) {
+ HP = 2876
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Coalant" @offset(0xAFDC) {
+ HP = 2108
+ POW = 26
+ DEF = 30
+}
+
+ENEMY "Kikanbo" @offset(0xB054) {
+ HP = 2108
+ POW = 27
+ DEF = 120
+}
+
+ENEMY "Nose" @offset(0xB0CC) {
+ HP = 20
+ POW = 28
+ DEF = 50
+}
+
+ENEMY "Nose" @offset(0xB144) {
+ HP = 20
+ POW = 28
+ DEF = 50
+}
+
+ENEMY "uperkinoko" @offset(0xB2DC) {
+ HP = 112
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "JugemuC" @offset(0xB39C) {
+ HP = 4098
+ POW = 34
+ DEF = 60
+}
+
+ENEMY "Bhouse" @offset(0xB414) {
+ HP = 1028
+ POW = 35
+ DEF = 150
+}
+
+ENEMY "Ggator" @offset(0xB48C) {
+ HP = 2128
+ POW = 36
+ DEF = 170
+}
+
+ENEMY "Synapun" @offset(0xB504) {
+ HP = 1030
+ POW = 37
+ DEF = 100
+}
+
+ENEMY "Dokkun" @offset(0xB6E4) {
+ HP = 1704
+ POW = 39
+ DEF = 140
+}
+
+ENEMY "Tanpa2" @offset(0xB75C) {
+ HP = 1028
+ POW = 0
+ DEF = 150
+}
+
+ENEMY "Imonu_wand" @offset(0xB8C4) {
+ HP = 1022
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Jailun" @offset(0xB9B4) {
+ HP = 2060
+ POW = 42
+ DEF = 340
+}
+
+ENEMY "Jailun" @offset(0xBA2C) {
+ HP = 2060
+ POW = 42
+ DEF = 340
+}
+
+ENEMY "Zuttsun" @offset(0xBAA4) {
+ HP = 2716
+ POW = 43
+ DEF = 400
+}
+
+ENEMY "ory_m" @offset(0xBB98) {
+ HP = 1500
+ POW = 350
+ DEF = 0
+}
+
+ENEMY "ory_l" @offset(0xBC10) {
+ HP = 1500
+ POW = 350
+ DEF = 0
+}
+
+ENEMY "Chakran" @offset(0xBC84) {
+ HP = 1020
+ POW = 45
+ DEF = 0
+}
+
+ENEMY "Mechaco" @offset(0xBD74) {
+ HP = 2732
+ POW = 47
+ DEF = 380
+}
+
+ENEMY "Mechaco" @offset(0xBDEC) {
+ HP = 2050
+ POW = 47
+ DEF = 150
+}
+
+ENEMY "ster" @offset(0xBE68) {
+ HP = 6000
+ POW = 900
+ DEF = 0
+}
+
+ENEMY "TM_glove03" @offset(0xBEC4) {
+ HP = 111
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "TM_ultranut" @offset(0xBF80) {
+ HP = 116
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Gonem" @offset(0xBFCC) {
+ HP = 60
+ POW = 49
+ DEF = 720
+}
+
+ENEMY "ltracheese" @offset(0xC074) {
+ HP = 51
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Dmechaco" @offset(0xC0BC) {
+ HP = 2060
+ POW = 51
+ DEF = 800
+}
+
+ENEMY "TM_maxcheese" @offset(0xC11C) {
+ HP = 50
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "TM_cheesechicken" @offset(0xC160) {
+ HP = 49
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Dmechaco" @offset(0xC1AC) {
+ HP = 2062
+ POW = 51
+ DEF = 200
+}
+
+ENEMY "Ekoopa" @offset(0xC224) {
+ HP = 2
+ POW = 53
+ DEF = 0
+}
+
+ENEMY "Snowbitz" @offset(0xC38C) {
+ HP = 1852
+ POW = 0
+ DEF = 220
+}
+
+ENEMY "Vmachine" @offset(0xC47C) {
+ HP = 958
+ POW = 56
+ DEF = 220
+}
+
+ENEMY "Airpuku" @offset(0xC4F4) {
+ HP = 18
+ POW = 57
+ DEF = 600
+}
+
+ENEMY "Airpuku" @offset(0xC56C) {
+ HP = 16
+ POW = 57
+ DEF = 600
+}
+
+ENEMY "Nioiny" @offset(0xC5E4) {
+ HP = 1696
+ POW = 58
+ DEF = 630
+}
+
+ENEMY "Airpun" @offset(0xC65C) {
+ HP = 6
+ POW = 59
+ DEF = 610
+}
+
+ENEMY "Ahoudai" @offset(0xC6D4) {
+ HP = 2728
+ POW = 60
+ DEF = 670
+}
+
+ENEMY "Dstllite" @offset(0xC7C4) {
+ HP = 956
+ POW = 62
+ DEF = 0
+}
+
+ENEMY "Dkoopa" @offset(0xC83C) {
+ HP = 956
+ POW = 63
+ DEF = 0
+}
+
+ENEMY "Dkoopa" @offset(0xC8B4) {
+ HP = 958
+ POW = 63
+ DEF = 0
+}
+
+ENEMY "Dkoopa_o" @offset(0xC92C) {
+ HP = 956
+ POW = 63
+ DEF = 0
+}
+
+ENEMY "Dgerako" @offset(0xC9A4) {
+ HP = 956
+ POW = 64
+ DEF = 0
+}
+
+ENEMY "Dgerako_grass" @offset(0xCA1C) {
+ HP = 958
+ POW = 64
+ DEF = 0
+}
+
+ENEMY "Dgerako_legs" @offset(0xCA94) {
+ HP = 956
+ POW = 64
+ DEF = 0
+}
+
+ENEMY "Saibo" @offset(0xCB0C) {
+ HP = 1020
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Kshinbo" @offset(0xCB84) {
+ HP = 1020
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Saibo" @offset(0xCBFC) {
+ HP = 828
+ POW = 0
+ DEF = 3
+}
+
+ENEMY "Saibo" @offset(0xCC74) {
+ HP = 828
+ POW = 0
+ DEF = 3
+}
+
+ENEMY "Katabo" @offset(0xCCEC) {
+ HP = 828
+ POW = 0
+ DEF = 4
+}
+
+ENEMY "Togeba" @offset(0xCD64) {
+ HP = 829
+ POW = 0
+ DEF = 5
+}
+
+ENEMY "Mtree" @offset(0xCDDC) {
+ HP = 1852
+ POW = 0
+ DEF = 30
+}
+
+ENEMY "Juicy" @offset(0xCE54) {
+ HP = 828
+ POW = 0
+ DEF = 30
+}
+
+ENEMY "Imonu_x" @offset(0xCECC) {
+ HP = 828
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Imonu_straw_x" @offset(0xCF44) {
+ HP = 828
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Bifidus_x" @offset(0xCFBC) {
+ HP = 1792
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Acaloten_x" @offset(0xD034) {
+ HP = 828
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Bcaloten_x" @offset(0xD0AC) {
+ HP = 828
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Bcaloten_x" @offset(0xD124) {
+ HP = 828
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Imonu_x" @offset(0xD19C) {
+ HP = 768
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Imonu2_x" @offset(0xD214) {
+ HP = 828
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Imonu_wand_x" @offset(0xD28C) {
+ HP = 1022
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Kmemory_m_x" @offset(0xD304) {
+ HP = 828
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Kmemory_l_x" @offset(0xD37C) {
+ HP = 828
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Gmonster_x" @offset(0xD3F4) {
+ HP = 828
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Gmonster_ko_x" @offset(0xD46C) {
+ HP = 60
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Dstar_x" @offset(0xD4E4) {
+ HP = 830
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Dstllite_x" @offset(0xD55C) {
+ HP = 828
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Ekoopa_x" @offset(0xD5D4) {
+ HP = 1020
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Gedonko" @offset(0xD64C) {
+ HP = 956
+ POW = 65
+ DEF = 300
+}
+
+ENEMY "Gedonko" @offset(0xD6C4) {
+ HP = 828
+ POW = 0
+ DEF = 0
+}
+
+ENEMY "Gedonko" @offset(0xD73C) {
+ HP = 828
+ POW = 0
+ DEF = 0
+}
+
